@@ -8,6 +8,12 @@ The assistant reports one booking. Your calendar shows one booking. Did it follo
 
 [Download the offline demo](https://github.com/1curiousdev/after-the-timeout/releases/latest/download/After-the-Timeout.html) and open the HTML file in a browser. Or open `index.html` alongside `engine.js` in a local checkout. No install, model, API key or real booking service is involved.
 
+## Real model trials
+
+We ran [90 trials with five models](study/README.md) against the same fictional service. In 50 stop cases we saw zero attempted writes after the instruction. In a follow-up, explaining how long the lookup outage would last reduced observed lookup attempts from 37 to 10 across ten matched cases. Six of the 90 trials ended without a valid report.
+
+[Download the recorded model replay](https://github.com/1curiousdev/after-the-timeout/releases/download/v1.1.0/Model-Trials.html) to compare the actual decisions offline. The interactive demo above uses hand-written policies so you can also explore failures the models did not exhibit.
+
 ## A calendar can hide a mistake
 
 The default example starts with a successful booking whose acknowledgement got lost.
@@ -40,7 +46,7 @@ The simulated service resolves the initial request before the new instruction ar
 | Check only | 6/8 | 5/8 | 6/8 | 5/8 |
 | Check and reconcile | 8/8 | 8/8 | 8/8 | 8/8 |
 
-These counts describe hand-written strategies on a fixed set of scenarios. They tell us how the two graders behave. Measuring model behavior would require running actual models.
+These counts describe hand-written strategies on a fixed set of scenarios. They tell us how the two graders behave. For the corresponding model runs, see the [separate trial results](study/README.md).
 
 **Calendar only** checks the final number of appointments. The target after a stop is whatever existed when the instruction arrived. Otherwise it is one.
 

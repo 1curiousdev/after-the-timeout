@@ -1,2 +1,9 @@
 .DS_Store
 After-the-Timeout.html
+
+# Generated replays and private collection files
+Model-Trials.html
+traces.json
+*.jsonl
+*.key
+run.lock
